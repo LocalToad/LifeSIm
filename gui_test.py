@@ -46,15 +46,10 @@ def game(actions, best_set=None):
 
     set_index = 0
     run = True
+    best_done = False
     while run:
-        if best_set is None:
-            if action_index >= len(actions):
-                return player.y
-        if best_set is not None:
-            if action_index == len(actions) and set_index == len(best_set):
-                return player.y
-            elif action_index == len(actions) and set_index is not len(best_set):
-                s += 1
+        if action_index == len(actions):
+            return player.y
         Screen.fill((0, 0, 0))
 
         for floor in floor_rects:
@@ -87,20 +82,10 @@ def game(actions, best_set=None):
 
 
         #key = py.key.get_pressed()
-        if best_set == None:
+        if action_index != len(actions):
             key = actions[action_index]
-        elif len(best_set) is not None:
-            best_set_len = len(best_set)
-            s = 0
-            if s is not best_set_len:
-                key = best_set[s][action_index]
-                s += 1
-            elif s is best_set_len:
-                action_index = 0
-                key = actions[action_index]
-                s += 1
-            else:
-                key = actions[action_index]
+
+
         if key == 0:
             player.move_ip(-1, 0)
         elif key == 1:
@@ -134,7 +119,7 @@ def game(actions, best_set=None):
         if player.y > screen_height:
             run = False
 
-        if turn_count == 49:
+        if turn_count == 249:
             turn_count = 0
             action_index += 1
         else:
