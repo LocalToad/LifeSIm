@@ -119,7 +119,7 @@ def game(actions, best_set=None):
         if player.y > screen_height:
             run = False
 
-        if turn_count == 249:
+        if turn_count == 49:
             turn_count = 0
             action_index += 1
         else:
